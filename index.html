@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For My Special Friend ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4, #ffdde1);
+      font-family: 'Poppins', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    /* Welcome Screen */
+    #welcome {
+      text-align: center;
+      color: white;
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    #welcome h1 {
+      font-size: 3rem;
+      text-shadow: 0 0 15px #ff4081, 0 0 30px #ff80ab;
+      animation: pulse 2s infinite alternate;
+    }
+
+    #welcome button {
+      margin-top: 25px;
+      padding: 15px 35px;
+      font-size: 1.3rem;
+      border: none;
+      border-radius: 40px;
+      background: #ff4d6d;
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 0 15px #ff4d6d, 0 0 25px #ff80ab;
+      transition: 0.3s;
+    }
+
+    #welcome button:hover {
+      transform: scale(1.1);
+      background: #ff1a4d;
+    }
+
+    @keyframes fadeIn { from {opacity:0;} to {opacity:1;} }
+    @keyframes pulse { from {transform:scale(1);} to {transform:scale(1.05);} }
+
+    /* Love Page */
+    #lovePage {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      height: 100vh;
+      overflow-x: hidden;
+    }
+
+    h1 {
+      font-size: 3rem;
+      color: #fff;
+      text-shadow: 0 0 15px #ff4081, 0 0 30px #ff80ab;
+      animation: glow 2s infinite alternate;
+      margin: 20px 0;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 15px #ff4081, 0 0 30px #ff80ab; }
+      to   { text-shadow: 0 0 30px #ff80ab, 0 0 50px #ff4081; }
+    }
+
+    .container {
+      width: 80%;
+      height: 70vh;
+      overflow-y: scroll;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 0 25px rgba(0,0,0,0.3);
+      backdrop-filter: blur(8px);
+    }
+
+    p {
+      font-size: 1.3rem;
+      color: white;
+      text-align: center;
+      margin: 5px;
+      animation: float 3s infinite ease-in-out;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+      100% { transform: translateY(0); }
+    }
+
+    /* Falling hearts */
+    .heart {
+      position: fixed;
+      top: -10px;
+      color: #ff4d6d;
+      font-size: 22px;
+      animation: fall linear forwards;
+      pointer-events: none;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh);
+        opacity: 0;
+      }
+    }
+
+    /* Burst hearts */
+    .burst {
+      position: absolute;
+      font-size: 25px;
+      animation: burstAnim 1s forwards;
+      pointer-events: none;
+    }
+
+    @keyframes burstAnim {
+      from { transform: scale(0) rotate(0deg); opacity: 1; }
+      to { transform: scale(1.5) rotate(360deg); opacity: 0; }
+    }
+
+    /* Sparkles */
+    .sparkle {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      background: white;
+      border-radius: 50%;
+      box-shadow: 0 0 10px #fff, 0 0 20px #ff80ab;
+      animation: sparkleAnim 1s forwards;
+      pointer-events: none;
+    }
+
+    @keyframes sparkleAnim {
+      from { transform: scale(1); opacity: 1; }
+      to { transform: scale(0); opacity: 0; }
+    }
+
+    /* Final surprise message */
+    #finalMessage {
+      display: none;
+      text-align: center;
+      margin-top: 50px;
+      font-size: 2rem;
+      color: #fff;
+      text-shadow: 0 0 20px #ff4081, 0 0 40px #ff80ab;
+      animation: heartbeat 2s infinite;
+    }
+
+    @keyframes heartbeat {
+      0% { transform: scale(1); }
+      25% { transform: scale(1.2); }
+      50% { transform: scale(1); }
+      75% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <!-- Welcome Screen -->
+  <div id="welcome">
+    <h1>💖 Click below to see my Love 💖</h1>
+    <button onclick="revealLove()">Reveal</button>
+  </div>
+
+  <!-- Hidden Love Page -->
+  <div id="lovePage">
+    <h1>❤️ I Love You ❤️</h1>
+    <div class="container" id="loveContainer"></div>
+
+    <!-- Final surprise -->
+    <div id="finalMessage">🌹 You are my Forever & Always ❤️🌹</div>
+
+    <!-- Background Music -->
+    <audio id="bgMusic" loop>
+      <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mp3">
+    </audio>
+  </div>
+
+  <script>
+    function revealLove() {
+      document.getElementById("welcome").style.display = "none";
+      document.getElementById("lovePage").style.display = "flex";
+      document.getElementById("bgMusic").play();
+
+      // Fill with 1000 "I Love You"
+      const container = document.getElementById("loveContainer");
+      for (let i = 1; i <= 1000; i++) {
+        let p = document.createElement("p");
+        p.textContent = i + ". I Love You ❤️";
+        container.appendChild(p);
+      }
+
+      // Add surprise message at the end
+      const surprise = document.getElementById("finalMessage");
+      container.appendChild(surprise);
+
+      // Reveal message after scroll
+      container.addEventListener("scroll", () => {
+        if (container.scrollTop + container.clientHeight >= container.scrollHeight) {
+          surprise.style.display = "block";
+        }
+      });
+
+      // Start falling hearts
+      setInterval(createHeart, 600);
+    }
+
+    // Falling hearts
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = "💖";
+      heart.style.left = Math.random() * window.innerWidth + "px";
+      heart.style.animationDuration = (2 + Math.random() * 3) + "s";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 5000);
+    }
+
+    // Burst hearts on click
+    document.addEventListener("click", (e) => {
+      if (document.getElementById("lovePage").style.display === "flex") {
+        for (let i = 0; i < 5; i++) {
+          const burst = document.createElement("div");
+          burst.classList.add("burst");
+          burst.innerHTML = "💖";
+          burst.style.left = e.pageX + (Math.random()*40-20) + "px";
+          burst.style.top = e.pageY + (Math.random()*40-20) + "px";
+          document.body.appendChild(burst);
+          setTimeout(() => burst.remove(), 1000);
+        }
+      }
+    });
+
+    // Sparkles on mouse move
+    document.addEventListener("mousemove", (e) => {
+      if (document.getElementById("lovePage").style.display === "flex") {
+        const sparkle = document.createElement("div");
+        sparkle.classList.add("sparkle");
+        sparkle.style.left = e.pageX + "px";
+        sparkle.style.top = e.pageY + "px";
+        document.body.appendChild(sparkle);
+        setTimeout(() => sparkle.remove(), 1000);
+      }
+    });
+  </script>
+</body>
+</html>
